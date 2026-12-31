@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="КиберСтарт">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="stylesheet" href="./styles.css">
+<title>КиберСтарт 10.0 — CyberLab</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">CS</div><div><b>КиберСтарт</b><small>10.0 · CYBERLAB</small></div></div>
+  <div class="top-actions"><span class="offline" id="netState">● Проверка</span><button class="iconbtn" id="backupBtn" aria-label="Экспорт">⇧</button></div>
+</header>
+<main id="app">
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="eyebrow">ПРАКТИЧЕСКАЯ ПЛАТФОРМА</div>
+    <h1>Учись через действие.<br><em>Защищай через понимание.</em></h1>
+    <p>Изолированная киберлаборатория с виртуальной сетью, атаками, защитой, словарём инструментов и песочницей кода.</p>
+    <div class="hero-actions"><button class="primary" data-go="range">Открыть лабораторию <span>→</span></button><button class="secondary" data-go="glossary">Словарь инструментов</button></div>
+  </div>
+  <div class="stats">
+    <article><strong id="xp">0</strong><small>ОПЫТ</small></article>
+    <article><strong id="done">0</strong><small>МИССИЙ</small></article>
+    <article><strong id="rank">Новичок</strong><small>РАНГ</small></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">ТВОЯ ЛАБОРАТОРИЯ</div><h2>Выбери направление</h2></div></div>
+  <div class="tile-grid">
+    <button class="tile" data-go="range"><span class="tile-icon">⌘</span><b>Cyber Range</b><small>Атака и защита одной учебной сети</small></button>
+    <button class="tile" data-go="glossary"><span class="tile-icon">A–Я</span><b>Словарь и API</b><small>Библиотеки, функции, команды и примеры</small></button>
+    <button class="tile" data-go="sandbox"><span class="tile-icon">‹/›</span><b>Песочница кода</b><small>Редактор и запуск JavaScript локально</small></button>
+    <button class="tile" data-go="missions"><span class="tile-icon">◈</span><b>Практические миссии</b><small>Сценарии с целями и критериями</small></button>
+  </div>
+  <div class="notice"><b>Границы стенда</b><p>Все цели, адреса, учётные записи и события вымышлены. Атаки и защитные действия меняют только состояние симулятора. Песочница кода изолирована от сети и файлов устройства.</p></div>
+</section>
+
+<section class="view" id="range">
+  <div class="page-head"><div class="eyebrow">ИЗОЛИРОВАННЫЙ СТЕНД · 10.10.10.0/24</div><h1>Cyber Range</h1><p>Выбери роль и отрабатывай полный цикл: обнаружение → проверка → инцидент → защита → повторная проверка.</p></div>
+  <div class="role-switch"><button class="selected" data-role="attacker">⚔ Атакующий</button><button data-role="defender">🛡 Защитник</button></div>
+  <div class="network-card">
+    <div class="network-title"><b>Схема учебной сети</b><span class="live"><i></i> SIMULATION</span></div>
+    <div class="nodes">
+      <div class="node"><span>🌐</span><b>Gateway</b><small>10.10.10.1</small></div>
+      <div class="node target"><span>🖥</span><b>Web Portal</b><small>10.10.10.20</small><label id="targetStatus">Уязвим</label></div>
+      <div class="node"><span>🗄</span><b>Log Server</b><small>10.10.10.30</small></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><b id="roleTitle">Терминал атакующего</b><small id="roleSub">Только команды учебного стенда</small></div><button class="textbtn" id="resetRange">Сбросить</button></div>
+    <div class="terminal" id="terminal"><div class="term-line muted">KIBERSTART RANGE OS 10.0 · учебная симуляция</div><div class="term-line">Набери <b>help</b>, чтобы увидеть доступные команды.</div><div class="prompt">operator@range:~$ <span class="cursor">▍</span></div></div>
+    <form id="commandForm" class="command-form"><span>›</span><input id="command" autocomplete="off" autocapitalize="off" placeholder="Например: map или help"><button class="primary">Выполнить</button></form>
+    <div class="quick-actions" id="quickActions"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><b>События стенда</b><button class="textbtn" id="clearEvents">Очистить экран</button></div>
+    <div id="events" class="event-list"><p class="muted">Пока нет событий. Начни с команды help.</p></div>
+  </div>
+  <div class="notice"><b>Как работает симуляция</b><p>Команды не отправляют пакеты и не обращаются к реальным IP. Модель воспроизводит правдоподобные результаты для обучения и позволяет увидеть, как действия атакующего отражаются в журналах защитника.</p></div>
+</section>
+
+<section class="view" id="glossary">
+  <div class="page-head"><div class="eyebrow">СПРАВОЧНИК · API · ПРИМЕРЫ</div><h1>Словарь инструментов</h1><p>Ищи библиотеку, функцию, команду или термин. В карточке — назначение, синтаксис, пример и безопасный контекст применения.</p></div>
+  <input class="search" id="glossSearch" placeholder="Поиск: requests, hashlib, nmap, fetch…">
+  <div class="filters" id="glossFilters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="python">Python</button><button class="filter" data-filter="javascript">JavaScript</button><button class="filter" data-filter="linux">Linux</button><button class="filter" data-filter="security">ИБ</button><button class="filter" data-filter="web">Web/API</button></div>
+  <div class="result-count" id="glossCount"></div>
+  <div id="glossList" class="gloss-list"></div>
+</section>
+
+<section class="view" id="sandbox">
+  <div class="page-head"><div class="eyebrow">ЛОКАЛЬНАЯ ПЕСОЧНИЦА</div><h1>Песочница кода</h1><p>Редактируй и запускай небольшие JavaScript-примеры в отдельном sandbox iframe. Результат остаётся внутри приложения.</p></div>
+  <div class="sandbox-toolbar"><span class="pill">JavaScript · Browser</span><button class="textbtn" id="resetCode">Вернуть пример</button></div>
+  <textarea id="codeEditor" spellcheck="false" autocapitalize="off">const events = [
+  { user: "alex", result: "fail" },
+  { user: "alex", result: "fail" },
+  { user: "maria", result: "success" }
+];
+
+const failed = events.filter(event => event.result === "fail");
+console.log("Всего событий:", events.length);
+console.log("Неудачных входов:", failed.length);
+console.table(failed);</textarea>
+  <div class="sandbox-actions"><button class="primary" id="runCode">▶ Запустить код</button><button class="secondary" id="clearOutput">Очистить вывод</button></div>
+  <div class="output"><div class="output-head"><b>Консоль</b><span id="runStatus">Ожидает запуска</span></div><pre id="codeOutput">Здесь появится результат выполнения.</pre></div>
+  <div class="notice"><b>Ограничения</b><p>Песочница предназначена для учебных фрагментов JavaScript. CSP запрещает сетевые запросы и загрузку внешних ресурсов в frame. Не вставляй неизвестный код. Для Python, C, системных утилит и полноценной VM потребуется отдельный удалённый стенд или компьютер.</p></div>
+</section>
+
+<section class="view" id="missions">
+  <div class="page-head"><div class="eyebrow">ОБУЧЕНИЕ ЧЕРЕЗ СЦЕНАРИИ</div><h1>Практические миссии</h1><p>Каждая миссия заканчивается проверяемым результатом. Можно повторять задания и сравнивать атаку с защитой.</p></div>
+  <div id="missionList" class="mission-list"></div>
+</section>
+
+<section class="view" id="report">
+  <div class="page-head"><div class="eyebrow">ПРОГРЕСС И РЕЗУЛЬТАТЫ</div><h1>Учебный отчёт</h1><p>Твои достижения и состояние текущего стенда хранятся локально на устройстве.</p></div>
+  <div class="stats report-stats"><article><strong id="reportXp">0</strong><small>ОПЫТ</small></article><article><strong id="reportDone">0</strong><small>МИССИЙ</small></article><article><strong id="reportCommands">0</strong><small>КОМАНД</small></article></div>
+  <div class="panel"><div class="panel-head"><b>Последние действия</b><button class="textbtn" id="exportReport">Экспорт отчёта</button></div><div id="reportEvents" class="event-list"></div></div>
+  <div class="panel"><b>Резервная копия</b><p class="muted">Экспортируй прогресс перед очисткой Safari или переносом на другое устройство.</p><div class="sandbox-actions"><button class="primary" id="exportData">Экспорт JSON</button><label class="secondary file-label">Импорт JSON<input type="file" id="importData" accept="application/json"></label></div></div>
+  <button class="danger wide" id="resetProgress">Сбросить весь прогресс</button>
+</section>
+</main>
+<nav class="bottom-nav">
+  <button class="nav-item active" data-go="home"><span>⌂</span><small>Главная</small></button>
+  <button class="nav-item" data-go="range"><span>⌘</span><small>Лаборатория</small></button>
+  <button class="nav-item" data-go="glossary"><span>A–Я</span><small>Словарь</small></button>
+  <button class="nav-item" data-go="sandbox"><span>‹/›</span><small>Код</small></button>
+  <button class="nav-item" data-go="report"><span>▤</span><small>Отчёт</small></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="./app.js"></script>
+</body></html>
