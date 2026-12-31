@@ -1,0 +1,421 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1423"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="КиберСтарт"><meta name="format-detection" content="telephone=no"><link rel="apple-touch-icon" href="icons/icon-180.png"><title>КиберСтарт 9.0 · iOS CyberLab</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--p:#142238;--p2:#1b2d46;--line:#2b405b;--txt:#edf4ff;--muted:#a9bad0;--a:#65e0b5;--red:#ff9999}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#091321,#101e31 65%,#0a1422);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,.wrap{max-width:900px;margin:auto}header{padding:24px 18px 14px}.wrap{padding:0 14px 100px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);font-weight:800}h1{font-size:30px;margin:6px 0}h2{font-size:23px;margin:0 0 10px}h3{font-size:18px;margin:14px 0 6px}.muted{color:var(--muted)}.small{font-size:13px}.card,.progress{background:var(--p);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.bar{height:8px;background:#293b54;border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--a);width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--p2);color:var(--txt);border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;min-height:125px}.tile b{display:block;margin:7px 0}.tile span{font-size:12px;color:var(--muted)}.tag{display:inline-block;background:#25405a;color:#c5ddff;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}button{font:inherit;cursor:pointer}.primary,.secondary,.answer{border-radius:12px;padding:11px 14px;font-weight:700}.primary{border:0;background:var(--a);color:#08241b}.secondary{background:#263c57;border:1px solid var(--line);color:var(--txt)}.answer{display:block;width:100%;text-align:left;margin:8px 0;background:var(--p2);color:var(--txt);border:1px solid var(--line)}.answer.good{border-color:var(--a);background:#123a32}.answer.bad{border-color:var(--red);background:#3a252c}.callout,.feedback{background:#102e2a;border-left:3px solid var(--a);padding:11px 13px;border-radius:0 10px 10px 0;margin:13px 0}.scenario{padding:13px;background:#0c1929;border:1px dashed #496785;border-radius:12px;margin:10px 0}.screen{display:none}.screen.active{display:block}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:3px;background:#0b1626f2;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:var(--muted);border:0;border-radius:10px;padding:8px 9px;font-size:11px}.nav button.active{background:#20384d;color:var(--a)}.field{width:100%;padding:12px;background:#0c1929;color:var(--txt);border:1px solid var(--line);border-radius:11px;font:inherit;margin:5px 0 10px}.terminal{background:#07101c;border:1px solid #28425e;border-radius:12px;padding:13px;color:#bcebd9;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.check{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.check input{width:20px;height:20px;accent-color:var(--a)}.stat{font-size:24px;font-weight:800;color:var(--a)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.attacker-grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:700px){.attacker-grid{grid-template-columns:1.05fr .95fr}}
+.labterm{min-height:260px;max-height:430px;overflow:auto;background:#050d16;border:1px solid #31506c;border-radius:12px;padding:13px;color:#b8f5d7;font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.labprompt{display:flex;gap:8px;align-items:center}.labprompt input{flex:1;min-width:0}.phase{display:flex;gap:6px;flex-wrap:wrap}.phase span{padding:5px 8px;border-radius:20px;background:#1a2c42;color:#9eb2c8;font-size:11px}.phase .on{background:#164b3c;color:#8ff0c9}.mini{font-size:12px;color:var(--muted)}
+
+:root{color-scheme:dark}html{min-height:100%;-webkit-text-size-adjust:100%;}body{padding-top:env(safe-area-inset-top);overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.nav{padding-bottom:calc(8px + env(safe-area-inset-bottom));overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.nav button{flex:0 0 auto;min-height:42px;white-space:nowrap}button,.tile{touch-action:manipulation;min-height:44px}.field,select,textarea,input{font-size:16px!important;max-width:100%}.labprompt .primary{min-width:72px}.terminal,.labterm{user-select:text;-webkit-user-select:text}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}@media(max-width:420px){header{padding:18px 14px 12px}h1{font-size:27px}.grid{grid-template-columns:1fr}.card{padding:14px}.nav button{font-size:10px;padding:7px 8px}}
+</style></head><body>
+<header><div class="eyebrow">Интерактивный курс · учебная киберлаборатория</div><h1>КиберСтарт 9.0</h1><p class="muted" style="margin:0">Изучай атаки изнутри. Ищи ошибки. Защищай системы. Всё на русском языке.</p></header>
+<main class="wrap">
+<section id="home" class="screen active"><div class="progress"><div><b>Твой прогресс</b> <span id="pct" class="stat">0%</span></div><div class="bar"><span id="bar"></span></div><div id="count" class="small muted"></div></div><h2>Учебные модули</h2><div class="card"><span class="tag">CyberLab 9.0 · iOS</span><h3>Расширенная архитектура лаборатории</h3><p class="small muted">iPhone-first лаборатория: виртуальная ОС, учебная сеть, сценарии атак и защиты, автономный режим и резервные копии.</p><button class="primary" onclick="show('architecture')">Открыть архитектуру</button></div><div class="card"><span class="tag">iPhone Edition</span><h3>Лаборатория всегда под рукой</h3><p class="small muted">Офлайн-уроки, сенсорный терминал, сохранение прогресса и резервные копии. Docker и системный доступ iPhone не требуются.</p><button class="primary" onclick="show('architecture')">Настроить iPhone-версию</button></div><div id="modules" class="grid"></div><h2 style="margin-top:24px">Практическая киберлаборатория</h2><p class="muted small">Ты играешь роль специалиста по безопасности. Все сайты, аккаунты и события вымышлены и работают внутри приложения.</p><div id="labs" class="grid"></div><div class="card"><span class="tag">Правила лаборатории</span><h3>Реалистично, но безопасно</h3><p class="muted small">Тренажёр воспроизводит логику атак на учебных данных. Он не подключается к интернету, не сканирует устройства и не атакует реальные сервисы. Практика на чужих системах допустима только с явным разрешением владельца.</p></div></section>
+
+<section id="advanced" class="screen">
+<h2>Продвинутая киберлаборатория</h2><p class="muted">Терминал Linux, анализ сетевых событий, расследование веб-инцидента и итоговый экзамен.</p>
+<div class="card"><span class="tag">Уровень 1 · Терминал</span><h3>Виртуальный Linux</h3><p class="small muted">Ограниченная учебная модель. Команды не управляют телефоном и не запускают системные процессы.</p>
+<div id="termout" class="terminal">KiberStart Linux Lab 2.0\nНабери help для списка команд.\nstudent@lab:~$</div><input class="field" id="termcmd" placeholder="Например: ls" autocomplete="off"><button class="primary" onclick="runTerm()">Выполнить</button> <button class="secondary" onclick="termHelp()">Справка</button></div>
+<div class="card"><span class="tag">Уровень 2 · Сети</span><h3>Разбор сетевого журнала</h3><p class="small muted">Найди подозрительную активность в вымышленном журнале.</p>
+<div class="terminal">09:14:02 DNS client=10.0.0.24 query=portal.example\n09:14:04 HTTPS client=10.0.0.24 server=203.0.113.10 status=200\n09:15:11 AUTH user=alex result=fail source=198.51.100.77\n09:15:13 AUTH user=alex result=fail source=198.51.100.77\n09:15:16 AUTH user=alex result=fail source=198.51.100.77\n09:15:20 AUTH user=alex result=success source=198.51.100.77\n09:15:22 PROFILE user=alex change=recovery_email source=198.51.100.77</div>
+<h3>Какой вывод наиболее обоснован?</h3><div id="netquiz"></div><button class="primary" onclick="checkNet()">Проверить анализ</button><div id="netresult"></div></div>
+<div class="card"><span class="tag">Уровень 3 · Веб-безопасность</span><h3>Расследование инцидента API</h3><p>Пользователь видит чужие заказы. Интерфейс скрывает их, но API принимает номер заказа из запроса.</p><h3>Выбери корректный план проверки и исправления</h3><div id="apiquiz"></div><button class="primary" onclick="checkApi()">Проверить решение</button><div id="apiresult"></div></div>
+<div class="card"><span class="tag">Финальная проверка</span><h3>Экзамен специалиста</h3><p class="muted small">10 вопросов. Для зачёта нужно не менее 8 правильных ответов.</p><div id="exam"></div><button class="primary" onclick="gradeExam()">Сдать экзамен</button><div id="examresult"></div></div>
+<div class="card"><h3>Опыт и достижения</h3><div class="grid"><div><div class="stat" id="xp">0 XP</div><div class="small muted">Учебный опыт</div></div><div><div class="stat" id="rank">Новичок</div><div class="small muted">Текущий ранг</div></div></div><div id="achievements" class="muted small"></div></div>
+</section>
+
+<section id="attacker" class="screen">
+<h2>Режим атакующего · Cyber Range</h2>
+<p class="muted">Ты — пентестер в изолированной учебной сети. Исследуй цель, найди слабое место, получи ограниченный доступ и собери учебный флаг. Все IP, учётные записи и результаты вымышлены.</p>
+<div class="callout"><b>Границы симуляции.</b> Команды обрабатываются локальным JavaScript. Здесь нет настоящей сети, сканирования, эксплуатации ОС или доступа к файлам телефона. Никакие команды не выполняются вне этой виртуальной лаборатории.</div>
+<div class="card"><div class="phase"><span id="ph0" class="on">1 · Разведка</span><span id="ph1">2 · Анализ</span><span id="ph2">3 · Доступ</span><span id="ph3">4 · Постэксплуатация</span></div>
+<div class="grid" style="margin-top:12px"><div><div class="mini">ЦЕЛЬ</div><b>10.10.10.20 · Acme Portal</b></div><div><div class="mini">ТВОЙ ХОСТ</div><b>10.10.10.5 · kali-student</b></div><div><div class="mini">СЕГМЕНТ</div><b>TRAINING-NET</b></div></div></div>
+<div class="attacker-grid"><div class="card"><span class="tag">Виртуальный терминал</span>
+<div id="attackout" class="labterm">CyberRange OS 9.0
+Добро пожаловать, operator.
+Это автономная симуляция. Набери help.
+operator@range:~$</div>
+<div class="labprompt"><input id="attackcmd" class="field" placeholder="Например: map" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary" onclick="attackRun()">Ввод</button></div>
+<div class="row"><button class="secondary" onclick="attackHelp()">Справка</button><button class="secondary" onclick="attackReset()">Сброс миссии</button></div><p class="mini">Поддерживаются только команды учебной среды.</p></div>
+<div><div class="card"><span class="tag">Схема учебной сети</span><div class="scenario"><b>10.10.10.1</b> — шлюз лаборатории<br><b>10.10.10.20</b> — Acme Portal (цель)<br><b>10.10.10.30</b> — Docs (вне миссии)<br><b>10.10.10.5</b> — твоя машина</div>
+<h3>Задача</h3><ol class="small"><li>Обнаружь хосты в учебном сегменте.</li><li>Изучи сервисы и описание приложения.</li><li>Найди предусмотренную учебную ошибку конфигурации.</li><li>Получи ограниченный доступ.</li><li>Повышай привилегии только в симуляции и прочитай флаг.</li></ol></div>
+<div class="card"><span class="tag">Состояние миссии</span><div id="attackstatus" class="small">Цель ещё не исследована.</div><div id="attackflag" class="feedback" style="display:none">Флаг получен: <b>FLAG{LAB_ONLY_2026}</b></div></div>
+<div class="card"><span class="tag">Наставник ChatGPT</span><p class="small muted">Спроси, как выполнить текущий манёвр. Приложение подготовит контекст миссии, который можно отправить мне в чате.</p>
+<textarea id="mentorq" class="field" rows="3" placeholder="Например: как понять, какой сервис исследовать дальше?"></textarea><button class="primary" onclick="askMentor()">Подготовить вопрос наставнику</button><div id="mentorresult" class="mini"></div></div></div></div>
+</section>
+
+<section id="architecture" class="screen">
+<button class="secondary" onclick="show('home')">← На главную</button>
+<h2>Cyber Range · Архитектура</h2>
+<p class="muted">Архитектура рассчитана на iPhone и Safari. Все практические сценарии выполняются локально в браузере на синтетических данных.</p>
+<div class="card"><span class="tag">Уровень 1 · Browser Range</span><h3>Встроенная симуляция</h3>
+<p class="small muted">Виртуальные хосты, файловая система, учётные записи, сервисы, журналы и состояние миссии. Команды обрабатывает учебный движок JavaScript — они не запускаются на устройстве.</p>
+<div class="grid"><div class="scenario"><b>kali-student</b><br><span class="mini">10.10.10.5 · оператор</span></div><div class="scenario"><b>acme-portal</b><br><span class="mini">10.10.10.20 · учебная цель</span></div><div class="scenario"><b>docs-node</b><br><span class="mini">10.10.10.30 · соседний хост</span></div></div></div>
+<div class="card"><span class="tag">Уровень 2 · iOS Offline Engine</span><h3>Автономная лаборатория на iPhone</h3>
+<p class="small muted">Локальный JavaScript-движок моделирует Linux-подобную консоль, виртуальную сеть, сервисы, права доступа, уязвимости и защитные меры. На iPhone не запускается Linux kernel, Docker или Kali VM — вместо этого работает безопасная детерминированная модель.</p>
+<ul class="small"><li>Сценарии разведки, анализа веб-приложения и повышения привилегий — только на фиктивных целях.</li><li>Сохранение прогресса и миссий в браузерном хранилище.</li><li>Экспорт/импорт резервной копии учебных данных.</li><li>Офлайн-кэширование интерфейса через Service Worker после первого открытия по HTTPS.</li><li>Адаптация под сенсорное управление, безопасные области экрана и экранную клавиатуру iPhone.</li></ul>
+<div class="callout small">Это не полноценная виртуальная машина и не сетевой сканер. Никакие команды не исполняются в iOS и не отправляют пакеты в сеть.</div></div>
+<div class="card"><span class="tag">iPhone · Установка</span><h3>Добавить КиберСтарт на экран «Домой»</h3><ol class="small"><li>Размести файлы приложения на HTTPS-хостинге.</li><li>Открой адрес в Safari (не во встроенном браузере мессенджера).</li><li>Нажми «Поделиться» → «На экран Домой».</li><li>Запусти приложение с иконки и открой раздел «Статус устройства».</li><li>Один раз открой основные разделы при подключённом интернете, чтобы Service Worker сохранил оболочку для офлайн-режима.</li></ol><p class="mini">На iOS 26 сайты, добавленные на экран «Домой», по умолчанию открываются как веб-приложения; поведение и доступность функций зависят от версии iOS и настроек Safari.</p></div>
+<div class="card"><span class="tag">Данные · Резервная копия</span><h3>Экспортировать или восстановить прогресс</h3><p class="small muted">Экспорт создаёт JSON-файл с локальными ключами прогресса КиберСтарт. Храни файл в надёжном месте: он может содержать учебные заметки.</p><div class="row"><button class="primary" onclick="exportKiberBackup()">Экспортировать данные</button><button class="secondary" onclick="document.getElementById('backupImport').click()">Импортировать</button></div><input id="backupImport" type="file" accept="application/json,.json" hidden onchange="importKiberBackup(event)"><p id="backupMsg" class="mini" aria-live="polite"></p></div>
+<div class="card"><span class="tag">Статус устройства</span><h3>Возможности iPhone</h3><div id="iosStatus" class="small muted">Проверка браузера…</div><button class="secondary" onclick="checkIOSStatus()">Обновить статус</button><p class="mini">Хранилище браузера может очищаться системой при нехватке места. Экспортируй резервную копию периодически.</p></div>
+<div class="card"><span class="tag">Методика</span><h3>Цикл упражнения</h3><ol class="small"><li>Определи границы и цель.</li><li>Собери минимально необходимые сведения.</li><li>Сформулируй гипотезу и ожидаемый результат.</li><li>Проведи проверку только на учебном стенде.</li><li>Сохрани доказательства и объясни влияние.</li><li>Предложи исправление и повторную проверку.</li></ol></div>
+</section>
+\n<section id="study" class="screen"><button class="secondary" onclick="show('home')">← Назад</button><div class="card" id="lesson"></div></section>
+<section id="lab" class="screen"><button class="secondary" onclick="show('home')">← К лабораториям</button><div class="card" id="labContent"></div></section>
+
+<section id="coding" class="screen">
+<h2>Школа программирования</h2><p class="muted">Пять направлений: теория, примеры и интерактивные задачи с проверкой.</p>
+<div class="card"><span class="tag">Учебный редактор</span><h3>Выбери язык и практикуйся</h3>
+<label class="small" for="codeLang">Язык</label><select id="codeLang" class="field" onchange="loadCodingTask()">
+<option value="python">Python — основы и автоматизация</option><option value="javascript">JavaScript — логика и веб</option><option value="cpp">C++ — системное программирование</option><option value="html">HTML/CSS — сайты</option><option value="sql">SQL — запросы к базам данных</option></select>
+<label class="small" for="codeTask">Задание</label><select id="codeTask" class="field" onchange="loadCodingTask()"><option value="0">Задание 1 — вывод текста</option><option value="1">Задание 2 — переменная</option><option value="2">Задание 3 — условие</option></select>
+<div id="codeTheory" class="feedback"></div><textarea id="codeEditor" class="field" rows="9" spellcheck="false" autocapitalize="off" placeholder="Напиши решение здесь..."></textarea>
+<div class="row"><button class="primary" onclick="checkCode()">Проверить решение</button><button class="secondary" onclick="resetCode()">Вернуть пример</button></div>
+<div id="codeResult" class="feedback">Код не запускается и не отправляется в интернет: проверяются учебные признаки решения.</div></div>
+<div class="card"><h3>Что изучаем</h3><div id="languageGuide"></div></div>
+<div class="card"><h3>Твой маршрут</h3><ol><li>Разберись с примером.</li><li>Напиши решение самостоятельно.</li><li>Исправь замечания проверки.</li><li>После базовых задач переходи к собственным мини-проектам.</li></ol><p class="small muted">Проверка статическая, не заменяет компилятор или интерпретатор. Для запуска программ нужна отдельная среда разработки.</p></div>
+</section>
+
+<section id="linux" class="screen">
+<h2>Реальный shell на iPhone</h2>
+<p class="muted">Теперь курс не выдаёт браузерный макет за Linux. Для настоящего выполнения команд используется отдельное приложение iSH с локальной Alpine-средой.</p>
+<div class="card">
+<span class="tag">Подключение · iPhone</span>
+<h3>1. Установи iSH Shell</h3>
+<p class="small">iSH запускает Alpine Linux userland через эмуляцию пользовательского режима. Это настоящий shell с файловой системой и пакетами внутри iSH, но не полноценная виртуальная машина и не доступ к ядру iOS.</p>
+<a class="primary" style="display:inline-block;text-decoration:none" href="https://apps.apple.com/de/app/ish-shell/id1436902243" target="_blank" rel="noopener">Открыть iSH в App Store</a>
+<p class="small muted">Если ссылка не открывается в твоём регионе, найди в App Store приложение «iSH Shell» от Theodore Dubois.</p>
+</div>
+<div class="card">
+<span class="tag">Первый запуск</span>
+<h3>2. Подготовь окружение</h3>
+<p class="small">Открой iSH. При необходимости активируй APK по инструкции разработчика. Затем выполняй команды по одной. Это команды настройки пакетов внутри iSH.</p>
+<div class="terminal">apk update</div><button class="secondary" onclick="copyLinux('apk update')">Скопировать команду</button>
+<div class="terminal" style="margin-top:12px">apk add python3 py3-pip git nano</div><button class="secondary" onclick="copyLinux('apk add python3 py3-pip git nano')">Скопировать команду</button>
+<p class="small muted">Доступность пакетов зависит от репозиториев и версии iSH. Некоторые программы и системные функции могут не поддерживаться.</p>
+</div>
+<div class="card">
+<span class="tag">Практика 1 · файловая система</span>
+<h3>Создай свою лабораторию</h3>
+<p class="small">Выполни команды в iSH. Они создают только учебные файлы в домашнем каталоге iSH.</p>
+<div class="terminal">mkdir -p ~/cyberlab/logs
+cd ~/cyberlab
+printf "INFO login user=student\nFAIL login user=admin\nFAIL login user=admin\nINFO backup status=ok\n" > logs/auth.log
+pwd
+ls -R
+cat logs/auth.log</div>
+<button class="secondary" onclick="copyLinux('mkdir -p ~/cyberlab/logs\ncd ~/cyberlab\nprintf \"INFO login user=student\\nFAIL login user=admin\\nFAIL login user=admin\\nINFO backup status=ok\\n\" > logs/auth.log\npwd\nls -R\ncat logs/auth.log')">Скопировать весь блок</button>
+<p class="small muted">Задание: найди строки FAIL, затем посчитай их количество.</p>
+<div class="terminal">grep 'FAIL' logs/auth.log
+grep -c 'FAIL' logs/auth.log</div>
+<button class="secondary" onclick="copyLinux(\"grep 'FAIL' logs/auth.log\\ngrep -c 'FAIL' logs/auth.log\")">Скопировать команды</button>
+</div>
+<div class="card">
+<span class="tag">Практика 2 · Python</span>
+<h3>Запусти настоящий Python-код</h3>
+<p class="small">После установки Python выполни в iSH:</p>
+<div class="terminal">cat > ~/cyberlab/analyze.py <<'PY'
+from pathlib import Path
+
+log = Path("logs/auth.log").read_text()
+failed = [line for line in log.splitlines() if "FAIL" in line]
+
+print("Неудачные события:", len(failed))
+for event in failed:
+    print("ПОДОЗРИТЕЛЬНО:", event)
+PY
+cd ~/cyberlab
+python3 analyze.py</div>
+<button class="secondary" onclick="copyLinux('cat > ~/cyberlab/analyze.py <<\\'PY\\'\nfrom pathlib import Path\n\nlog = Path(\"logs/auth.log\").read_text()\nfailed = [line for line in log.splitlines() if \"FAIL\" in line]\n\nprint(\"Неудачные события:\", len(failed))\nfor event in failed:\n    print(\"ПОДОЗРИТЕЛЬНО:\", event)\nPY\ncd ~/cyberlab\npython3 analyze.py')">Скопировать Python-скрипт</button>
+</div>
+<div class="card">
+<span class="tag">Практика 3 · Права доступа</span>
+<h3>Проверь разрешения файла</h3>
+<div class="terminal">cd ~/cyberlab
+touch secrets.txt
+chmod 600 secrets.txt
+ls -l secrets.txt
+stat secrets.txt</div>
+<button class="secondary" onclick="copyLinux('cd ~/cyberlab\ntouch secrets.txt\nchmod 600 secrets.txt\nls -l secrets.txt\nstat secrets.txt')">Скопировать команды</button>
+<p class="small">Вопрос: почему для файла с секретами обычно не нужны права чтения для всех пользователей?</p>
+<div id="linuxQuiz">
+<button class="answer" onclick="linuxAnswer(0)">А. Чтобы любой пользователь мог читать файл</button>
+<button class="answer" onclick="linuxAnswer(1)">Б. Чтобы доступ был ограничен владельцем</button>
+<button class="answer" onclick="linuxAnswer(2)">В. Чтобы файл автоматически шифровался</button>
+</div>
+<div id="linuxFeedback" class="feedback">Выбери ответ.</div>
+</div>
+<div class="card">
+<span class="tag">Границы iOS</span>
+<h3>Что реально доступно</h3>
+<ul class="small">
+<li>Командная оболочка и файловая система внутри контейнера iSH.</li>
+<li>Установка части пакетов Alpine через apk (при доступных репозиториях).</li>
+<li>Запуск поддерживаемых скриптов Python и базовых утилит.</li>
+<li>Нельзя считать iSH полноценной Linux VM: iOS ограничивает доступ к устройству, сетевым интерфейсам, процессам и системным функциям.</li>
+<li>Для серьёзной практики с Docker, полноценным Bash, сетевыми интерфейсами и несколькими виртуальными машинами понадобится отдельный компьютер или удалённый Linux-сервер.</li>
+</ul>
+<p class="small muted">Все задания курса выполняй только на собственных файлах и лабораторных стендах. Не запускай сканирование и проверки против чужих адресов.</p>
+</div>
+</section>
+
+<section id="glossary" class="screen"><h2>Словарь терминов</h2><input class="field" id="termSearch" placeholder="Найти термин…" oninput="renderTerms()"><div id="termList"></div></section>
+<section id="plan" class="screen"><h2>Личный план защиты</h2><p class="muted">Отмечай выполненные пункты на своих устройствах.</p><div class="card" id="checklist"></div></section>
+<section id="report" class="screen"><h2>Учебный отчёт</h2><div class="card" id="reportContent"></div></section>
+<div class="footer">КиберСтарт 9.0 · iOS CyberLab · учебные данные сохраняются локально</div></main>
+<nav class="nav"><button data-id="home" class="active" onclick="show('home')">⌂ Главная</button><button data-id="advanced" onclick="show('advanced')">⚡ Практика</button><button data-id="glossary" onclick="show('glossary')">А–Я Словарь</button><button data-id="plan" onclick="show('plan')">✓ Защита</button><button data-id="report" onclick="show('report')">▤ Отчёт</button><button data-id="attacker" onclick="show('attacker')">⚔ Атакующий</button><button data-id="coding" onclick="show(\'coding\')">⌨️ Код</button><button data-id="linux" onclick="show(\'linux\')">🐧 Linux</button></nav>
+<script>
+const M=[
+["Основы информационной безопасности","Триада безопасности, активы и модель угроз","🧭",`<h3>Три главных свойства</h3><p>Информационная безопасность защищает конфиденциальность, целостность и доступность данных.</p><ul><li><b>Конфиденциальность:</b> доступ только у тех, кому разрешено.</li><li><b>Целостность:</b> данные нельзя незаметно изменить.</li><li><b>Доступность:</b> система работает, когда нужна.</li></ul><p>Модель угроз описывает, что защищаем, кто может атаковать, каким путём и с какими последствиями.</p>`,`Какое свойство означает, что данные доступны только уполномоченным?`,["Целостность","Конфиденциальность","Доступность"],1,"Конфиденциальность ограничивает круг лиц, которые могут прочитать данные."],
+["Операционные системы и приложения","Изоляция, разрешения, обновления","💻",`<h3>Слои устройства</h3><p>Операционная система управляет процессами, памятью, файлами и разрешениями. Приложения используют функции ОС.</p><p>Изоляция не даёт приложениям произвольно читать данные друг друга. Но уязвимости и чрезмерные разрешения ослабляют защиту.</p><p>Обновления закрывают известные ошибки. Выдавай приложению только необходимые разрешения.</p>`,`Что означает принцип минимальных привилегий?`,["Дать приложению все права","Дать только необходимые права","Отключить пароль"],1,"Чем меньше прав у программы, тем меньше потенциальный ущерб при её компрометации."],
+["Сети, IP, DNS и порты","Как данные находят путь","🌐",`<h3>IP и DNS</h3><p>IP-адрес используется для доставки сетевых пакетов. DNS помогает преобразовать доменное имя в IP-адрес.</p><p>Порт — логическая точка доступа к сетевой службе. TCP обеспечивает упорядоченную доставку, UDP передаёт датаграммы без установления соединения.</p><p>Защита: отключай ненужные службы, обновляй роутер и меняй заводские пароли.</p>`,`Для чего используется DNS?`,["Для сопоставления доменных имён и IP-адресов","Для хранения фото","Для шифрования всех файлов"],0,"DNS помогает устройству найти сервер по доменному имени."],
+["Веб: браузер, сервер, API","Как работает сайт","🕸️",`<h3>Запрос и ответ</h3><p>Браузер отправляет HTTP-запрос. Сервер обрабатывает его и возвращает ответ, иногда обращаясь к базе данных.</p><p>API задаёт правила взаимодействия программ. Сервер обязан самостоятельно проверять права на каждый защищённый объект: скрытая кнопка не является защитой.</p>`,`Где нужно проверять право пользователя на просмотр заказа?`,["Только в браузере","На сервере для каждого запроса","В тексте кнопки"],1,"Клиентскую часть можно изменить. Сервер должен проверить принадлежность объекта пользователю."],
+["Пароли и многофакторная защита","Утечки, подбор и повторное использование","🔐",`<h3>Как компрометируют пароли</h3><p>Фишинг, утечки, вредоносное ПО, слабые комбинации и повторное использование.</p><p>Credential stuffing — проверка пар логин/пароль из прежних утечек на других сервисах.</p><p>Защита: уникальный случайный пароль для каждого сайта, менеджер паролей, MFA или passkey. В первую очередь защити основную почту.</p>`,`Что защищает от повторного использования украденного пароля?`,["Уникальные пароли на каждом сервисе","Один пароль везде","Одинаковый PIN"],0,"Уникальный пароль не позволяет одной утечке автоматически открыть другие аккаунты."],
+["Фишинг и социальная инженерия","Манипуляция доверием и вниманием","🎣",`<h3>Психология атаки</h3><p>Мошенник использует срочность, страх, авторитет, любопытство или обещание выгоды.</p><p>Красные флаги: неожиданная ссылка, просьба сообщить код, давление, похожий домен, неожиданные вложения.</p><p>Проверяй просьбу через отдельный, заранее известный официальный канал.</p>`,`Как поступить с неожиданным запросом одноразового кода?`,["Передать код","Отказать и проверить запрос официальным способом","Отправить код коллеге"],1,"Одноразовый код может подтвердить вход или перевод. Его нельзя сообщать собеседнику."],
+["Сессии, cookies и токены","Что даёт доступ после входа","🍪",`<h3>Сессия</h3><p>После входа сайт использует сессию, чтобы помнить, что пользователь прошёл проверку. Для этого применяются cookies или токены.</p><p>Украденный действующий токен иногда позволяет действовать от имени пользователя. Поэтому токены — секреты.</p><p>Защита разработчика: HTTPS, отзыв токенов, безопасные атрибуты cookies, смена идентификатора после входа и повторная проверка важных действий.</p>`,`Для чего нужен флаг HttpOnly у cookie?`,["Ограничивает доступ к cookie из JavaScript","Увеличивает скорость сети","Скрывает адрес сайта"],0,"HttpOnly затрудняет чтение cookie скриптами страницы, но не заменяет другие меры защиты."],
+["SQL-инъекции и XSS","Ошибки обработки пользовательского ввода","🧩",`<h3>SQL-инъекция</h3><p>Возникает, если приложение склеивает запрос к базе из текста пользователя. Ввод может изменить смысл SQL-команды.</p><p>Защита: параметризованные запросы, минимальные права базы и безопасная обработка ошибок.</p><h3>XSS</h3><p>Сайт выводит пользовательский ввод как исполняемый контент в браузере посетителя. Защита: контекстное кодирование вывода, безопасные шаблоны и CSP.</p>`,`Как предотвратить SQL-инъекцию?`,["Параметризовать запрос","Скрыть форму","Переименовать таблицу"],0,"Параметризация не позволяет пользовательскому тексту изменить структуру SQL-запроса."],
+["Мобильные приложения и разрешения","Камера, микрофон, профили","📱",`<h3>Разрешения</h3><p>ОС контролирует доступ приложений к камере, микрофону и геолокации. Выдавай разрешение только при понятной необходимости.</p><p>На iPhone зелёный индикатор означает использование камеры, оранжевый — микрофона. Через Центр управления можно посмотреть, какое приложение обращалось к датчикам.</p><p>Не устанавливай неизвестные профили управления и сертификаты.</p>`,`Что делать, если простое приложение просит микрофон без причины?`,["Разрешить автоматически","Отказать и проверить назначение приложения","Выключить телефон"],1,"Разрешение должно соответствовать функции. Необязательный доступ лучше не предоставлять."],
+["Wi-Fi, MITM и HTTPS","Защита сетевого обмена","📡",`<h3>MITM</h3><p>Атака «человек посередине» — попытка вмешаться в обмен данными между двумя сторонами.</p><p>Риски публичных сетей: поддельные точки доступа, перенаправление на фальшивые страницы и небезопасные настройки. HTTPS с TLS защищает содержимое соединения и помогает проверить сервер.</p><p>Не обходи предупреждения сертификатов и не устанавливай предложенные незнакомцами сертификаты.</p>`,`Что делать при предупреждении о сертификате?`,["Продолжить несмотря ни на что","Остановиться и проверить адрес и соединение","Повторно ввести пароль"],1,"Предупреждение может говорить о проблеме с подлинностью сервера или соединением."],
+["Вредоносное ПО и шпионские программы","Пути заражения и признаки","🕵️",`<h3>Типы вредоносного ПО</h3><p>Трояны маскируются под полезные программы; шпионское ПО собирает данные; вымогатели блокируют файлы; кейлоггеры фиксируют ввод.</p><p>Пути заражения: поддельные обновления, вложения, пиратские приложения, сомнительные профили и эксплуатация уязвимостей.</p><p>Нагрев и разряд батареи сами по себе не доказывают заражение. Проверь приложения, разрешения, профили и обновления.</p>`,`Быстрый разряд батареи — это…`,["Доказательство шпионского ПО","Повод проверить устройство, но не доказательство","Причина удалить все файлы"],1,"Расход батареи зависит от множества причин. Нужна проверка совокупности признаков."],
+["Реагирование и этика","Что делать при инциденте","🚨",`<h3>Порядок реагирования</h3><ol><li>Используй доверенное устройство.</li><li>Защити основную почту.</li><li>Смени скомпрометированные пароли.</li><li>Заверши неизвестные сеансы.</li><li>Проверь способы восстановления и привязанные приложения.</li><li>Сохрани уведомления и время событий.</li><li>При финансовом ущербе свяжись с банком через официальный канал.</li></ol><p>Тестируй только собственные системы или работай по явному разрешению.</p>`,`Где допустимо проводить тестирование безопасности?`,["На случайном сайте","На своём стенде или с разрешением владельца","На чужом телефоне без согласия"],1,"Разрешение и согласованный объём работ — обязательная часть безопасного тестирования."]
+];
+const L=[
+["phish","🎣","Операция «Фальшивое письмо»","Аналитик фишинга","Исследуй подозрительное письмо и найди признаки обмана."],
+["login","🔐","Атака на вход: слабая защита","Аудитор аутентификации","Проверь учебную политику паролей и предложи защиту."],
+["sql","🧩","Уязвимая форма поиска","Исследователь веб-безопасности","Пойми, почему ввод нельзя склеивать с SQL-командой."],
+["xss","🕸️","Отражённый ввод на странице","Тестировщик веб-приложения","Выбери безопасный способ показа пользовательского текста."],
+["access","🗂️","Чужой заказ: ошибка доступа","Аудитор контроля доступа","Проверь, как сервер должен ограничивать доступ к заказам."],
+["session","🎫","Инцидент с сессией","Специалист реагирования","Разбери подозрительные входы и отзови рискованный доступ."],
+["wifi","📡","Поддельная точка доступа","Сетевой защитник","Распознай признаки опасной Wi-Fi сети."],
+["mobile","📱","Камера и микрофон iPhone","Аналитик безопасности устройства","Исследуй разрешения и неизвестный профиль."]
+];
+let currentLab=null,done=JSON.parse(localStorage.getItem("k3m")||"[]"), labsDone=JSON.parse(localStorage.getItem("k3l")||"[]"), scores=JSON.parse(localStorage.getItem("k3s")||"{}"), checked=JSON.parse(localStorage.getItem("k3c")||"[]");
+const $=id=>document.getElementById(id);function persist(){localStorage.setItem("k3m",JSON.stringify(done));localStorage.setItem("k3l",JSON.stringify(labsDone));localStorage.setItem("k3s",JSON.stringify(scores));localStorage.setItem("k3c",JSON.stringify(checked));home()}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.id===id));if(id==="plan")renderChecks();if(id==="report")renderReport();if(id==="advanced")initAdvanced();if(id==="coding")loadCodingTask();window.scrollTo(0,0)}
+function home(){let p=Math.round((done.length+labsDone.length)/20*100);$("pct").textContent=p+"%";$("bar").style.width=p+"%";$("count").textContent=`Пройдено ${done.length}/12 модулей · выполнено ${labsDone.length}/8 лабораторий`;$("modules").innerHTML=M.map((m,i)=>`<button class="tile" onclick="openM(${i})"><span>${m[2]} · МОДУЛЬ ${i+1}</span><b>${m[0]}</b><span>${m[1]}</span><span style="color:var(--a)">${done.includes(i)?"✓ Пройдено":"Изучить →"}</span></button>`).join("");$("labs").innerHTML=L.map(l=>`<button class="tile" onclick="openLab('${l[0]}')"><span>${l[1]} · ${l[3]}</span><b>${l[2]}</b><span>${l[4]}</span><span style="color:var(--a)">${labsDone.includes(l[0])?"✓ Выполнено":"Начать →"}</span></button>`).join("")}
+function openM(i){let m=M[i];$("lesson").innerHTML=`<div class="eyebrow">Модуль ${i+1} из 12</div><h2>${m[2]} ${m[0]}</h2><p class="muted">${m[1]}</p>${m[3]}<hr style="border-color:var(--line)"><span class="tag">Контрольный вопрос</span><h3>${m[4]}</h3><div id="ma">${m[5].map((x,j)=>`<button class="answer" onclick="mAnswer(${i},${j})">${["А","Б","В"][j]}. ${x}</button>`).join("")}</div><div id="mf"></div>`;show("study")}
+function mAnswer(i,j){let m=M[i];[...$("ma").children].forEach((b,k)=>{b.disabled=true;if(k===m[6])b.classList.add("good");else if(k===j)b.classList.add("bad")});$("mf").innerHTML=`<div class="feedback"><b>${j===m[6]?"Верно!":"Разберём ошибку."}</b><br>${m[7]}</div><button class="primary" onclick="if(!done.includes(${i}))done.push(${i});persist();show('home')">Отметить модуль пройденным</button>`}
+function finish(id,n,max,msg){if(!labsDone.includes(id))labsDone.push(id);scores[id]=[n,max];persist();$("lf").innerHTML=`<div class="feedback"><b>Результат: ${n} из ${max}</b><br>${msg}<p class="small muted">Лаборатория отмечена как выполненная. Можно повторить задание.</p></div>`}
+function choice(arr,c,why){return `<div class="choices">${arr.map((x,i)=>`<button class="answer" onclick="pick(this,${i},${c},${JSON.stringify(why)})">${["А","Б","В","Г"][i]}. ${x}</button>`).join("")}</div>`}
+function pick(b,i,c,w){let box=b.parentElement;[...box.children].forEach((x,j)=>{x.disabled=true;if(j===c)x.classList.add("good");else if(j===i)x.classList.add("bad")});let d=document.createElement("div");d.className="feedback";d.innerHTML=`<b>${i===c?"Верно!":"Не совсем."}</b><br>${w}`;box.append(d);if(currentLab&&!labsDone.includes(currentLab)){labsDone.push(currentLab);scores[currentLab]=[i===c?1:0,1];persist()}}
+function openLab(id){currentLab=id;let head=L.find(x=>x[0]===id),s=`<div class="eyebrow">${head[3]}</div><h2>${head[1]} ${head[2]}</h2><p class="muted">${head[4]}</p><div class="callout">Учебная симуляция: данные вымышлены, действия не отправляются в сеть.</div>`;
+if(id==="phish")s+=`<h3>Входящее письмо</h3><div class="scenario"><b>От:</b> help@micros0ft-security.example<br><b>Тема:</b> Срочно! Почтовый ящик будет удалён<br>«Перейдите по ссылке в течение 15 минут и введите пароль и код подтверждения. Не связывайтесь с обычной поддержкой».</div><h3>Отметь признаки фишинга</h3>${["Подозрительный домен: цифра 0 вместо буквы o","Давление временем и угроза удаления","Запрос пароля и одноразового кода","Просьба не обращаться в обычную поддержку"].map((x,i)=>`<label class="check"><input id="p${i}" type="checkbox"><span>${x}</span></label>`).join("")}<button class="primary" onclick="let n=[0,1,2,3].filter(i=>$('p'+i).checked).length;finish('phish',n,4,n===4?'Ты нашёл все четыре признака.':'Проверь домен, давление временем, запрос секретов и изоляцию от настоящей поддержки.')">Проверить анализ</button><div id="lf"></div><h3>Как реагировать?</h3>${choice(["Открыть ссылку и проверить","Сообщить о фишинге через официальный канал, не вводить данные","Ответить отправителю"],1,"Не взаимодействуй со ссылкой. Проверь аккаунт через официальный сайт или приложение.")}`;
+if(id==="login")s+=`<h3>Настройки тестового портала</h3><div class="terminal">Минимальная длина пароля: 6\\nПовтор пароля: разрешён\\nMFA: выключена\\nОграничение попыток: отсутствует\\nУведомления о новых входах: выключены</div><h3>Выбери все необходимые исправления</h3>${["Увеличить длину и требовать уникальные пароли","Включить MFA или passkey","Ограничить частоту попыток входа","Уведомлять о новых входах и дать отзыв сеансов","Оставить всё как есть"].map((x,i)=>`<label class="check"><input id="l${i}" type="checkbox"><span>${x}</span></label>`).join("")}<button class="primary" onclick="let ids=[0,1,2,3],n=ids.filter(i=>$('l'+i).checked).length;finish('login',n,4,n===4?'Политика усилена по всем четырём направлениям.':'Отметь четыре защитных изменения. Не оставляй вход без MFA и защиты от автоматических попыток.')">Проверить политику</button><div id="lf"></div>`;
+if(id==="sql")s+=`<h3>Учебная форма поиска</h3><p>Введи произвольную фразу. Приложение только покажет текстовую модель запроса — база данных не подключена, SQL не исполняется.</p><input id="sqlin" class="field" value="красный рюкзак"><button class="primary" onclick="let v=$('sqlin').value;$('sqlout').textContent='НЕБЕЗОПАСНАЯ ИДЕЯ (текст):\\nSELECT * FROM products WHERE name = \\''+v+'\\';\\n\\nБЕЗОПАСНАЯ ИДЕЯ:\\nSELECT * FROM products WHERE name = ?;\\nПараметр отдельно: '+v">Показать модель</button><div id="sqlout" class="terminal">Здесь появится учебная модель.</div><h3>Как исправить?</h3>${choice(["Склеивать SQL строку аккуратнее","Использовать параметризованный запрос","Скрыть поле поиска"],1,"Параметризация отделяет значение поиска от SQL-команды.")}<div id="lf"></div>`;
+if(id==="xss")s+=`<h3>Макет страницы поиска</h3><p>Страница должна показать введённую фразу. Выбери безопасный способ отображения.</p><input id="xin" class="field" value="Привет, посетитель!"><div class="scenario">Предпросмотр: <div id="xprev"></div></div><button class="primary" onclick="$('xprev').textContent=$('xin').value">Показать как обычный текст</button><h3>Что должен делать разработчик?</h3>${choice(["Выводить ввод как исполняемый HTML","Кодировать данные для HTML-контекста и использовать безопасные шаблоны","Отключить интернет"],1,"Ввод должен оставаться данными, а не активным кодом. Здесь используется textContent.")}<div id="lf"></div>`;
+if(id==="access")s+=`<h3>Пользователи и заказы</h3><div class="scenario">Анна: user-17, заказ ORD-100<br>Борис: user-42, заказ ORD-200</div><label>Кто вошёл?</label><select class="field" id="au"><option value="user-17">Анна</option><option value="user-42">Борис</option></select><label>Какой заказ запрашивается?</label><select class="field" id="ao"><option value="ORD-100">ORD-100 — Анна</option><option value="ORD-200">ORD-200 — Борис</option></select><button class="primary" onclick="let u=$('au').value,o=$('ao').value,owner=o==='ORD-100'?'user-17':'user-42';$('accessout').innerHTML='<div class=feedback><b>'+(u===owner?'Доступ разрешён':'Доступ запрещён сервером')+'</b><br>Текущий пользователь: '+u+'. Владелец: '+owner+'.</div>'">Отправить учебный запрос</button><div id="accessout"></div><h3>Какое правило нужно на сервере?</h3>${choice(["Разрешать любые заказы всем вошедшим","Сверять владельца заказа с ID текущего пользователя при каждом запросе","Скрыть номера заказов"],1,"Это объектная авторизация: сервер проверяет принадлежность каждого заказа пользователю.")}<div id="lf"></div>`;
+if(id==="session")s+=`<h3>Журнал безопасности — учебный аккаунт</h3><div class="terminal">08:42 — Успешный вход — iPhone владельца — Helsinki\\n08:49 — Успешный вход — Windows / неизвестный браузер\\n08:50 — Изменение адреса восстановления\\n08:52 — Создан токен приложения «Unknown Sync»</div><h3>Выбери первоочередные действия</h3>${["С доверенного устройства сменить пароль и защитить почту","Завершить неизвестные сеансы и отозвать токен приложения","Проверить способы восстановления аккаунта","Игнорировать события","Включить MFA/passkey"].map((x,i)=>`<label class="check"><input id="s${i}" type="checkbox"><span>${x}</span></label>`).join("")}<button class="primary" onclick="let ids=[0,1,2,4],n=ids.filter(i=>$('s'+i).checked).length;finish('session',n,4,n===4?'План реагирования полный.':'Нужно защитить почту, отозвать доступ, проверить восстановление и включить MFA.')">Проверить план</button><div id="lf"></div>`;
+if(id==="wifi")s+=`<h3>Ситуация в общественном месте</h3><div class="scenario">На экране две сети: <b>Airport_Free_WiFi</b> и <b>Airport-Free-WiFi</b>. На стойке аэропорта указана только первая. Вторая появилась с более сильным сигналом.</div><h3>Что безопаснее?</h3>${choice(["Подключиться ко второй, сигнал сильнее","Уточнить имя сети у сотрудника и не обходить предупреждения сертификатов","Установить сертификат из всплывающего окна"],1,"Сильный сигнал не подтверждает подлинность точки доступа. Проверяй сеть через официальный источник.")}<h3>Что обеспечивает HTTPS/TLS?</h3>${choice(["Защиту канала и проверку подлинности сервера","Гарантию, что сайт не фишинговый","Автоматическое обнаружение всех вирусов"],0,"TLS защищает канал, но не гарантирует честность сайта и не устраняет риск фишинга.")}<div id="lf"></div>`;
+if(id==="mobile")s+=`<h3>События на учебном iPhone</h3><div class="terminal">14:02 — Оранжевый индикатор микрофона\\n14:03 — Приложение «Фонарик HD» использовало микрофон\\n14:05 — Найден профиль «Free Video Helper»\\n14:06 — Пользователь не помнит установку профиля</div><h3>Выбери правильные выводы и действия</h3>${["Индикатор означает использование микрофона, но не доказывает взлом","Проверить разрешение приложения и отозвать, если не нужно","Изучить неизвестный профиль; удалить, если он не от организации/администратора","Утверждать, что камера тайно записывает видео","Проверить приложения и обновить iOS"].map((x,i)=>`<label class="check"><input id="m${i}" type="checkbox"><span>${x}</span></label>`).join("")}<button class="primary" onclick="let ids=[0,1,2,4],n=ids.filter(i=>$('m'+i).checked).length;finish('mobile',n,4,n===4?'Ты отделил факты от предположений и выбрал разумные проверки.':'Не делай вывод о взломе по одному индикатору. Проверь разрешения, профиль, приложения и обновления.')">Проверить выводы</button><div id="lf"></div>`;
+$("labContent").innerHTML=s;show("lab")}
+const T=[["Аутентификация","Проверка личности пользователя."],["Авторизация","Проверка прав на действие."],["API","Интерфейс взаимодействия программ."],["Cookie","Данные, которые сайт хранит в браузере."],["DNS","Система сопоставления доменных имён и IP-адресов."],["HTTPS","HTTP с защитой соединения с помощью TLS."],["IP-адрес","Сетевой адрес устройства или интерфейса."],["MFA","Многофакторная аутентификация."],["MITM","Атака «человек посередине»."],["Passkey","Криптографический ключ для безопасного входа."],["SQL-инъекция","Ввод влияет на структуру SQL-запроса."],["TLS","Протокол криптографической защиты соединения."],["XSS","Межсайтовый скриптинг."],["Токен","Цифровой объект, подтверждающий доступ."],["Сессия","Состояние авторизации между пользователем и сервисом."],["Уязвимость","Слабое место в системе, настройке или процессе."],["Эксплойт","Метод использования конкретной уязвимости."],["Фишинг","Обман с целью получить данные или опасное действие."]];
+const C=["Уникальный пароль на основной почте","MFA или passkey на почте","Уникальные пароли важных сервисов","Проверены активные сеансы","iOS и приложения обновлены","Проверены разрешения камеры и микрофона","Неизвестные профили и VPN отсутствуют","Есть актуальная резервная копия","Настроены безопасные способы восстановления","Роутер обновлён и защищён уникальным паролем"];
+function renderTerms(){let v=($("termSearch").value||"").toLowerCase();$("termList").innerHTML=T.filter(t=>(t[0]+" "+t[1]).toLowerCase().includes(v)).map(t=>`<div class="card"><b>${t[0]}</b><div class="muted small">${t[1]}</div></div>`).join("")}
+function renderChecks(){$("checklist").innerHTML=C.map((x,i)=>`<label class="check"><input type="checkbox" ${checked.includes(i)?"checked":""} onchange="toggleC(${i},this.checked)"><span>${x}</span></label>`).join("")+`<p class="muted small">${checked.length} из ${C.length} выполнено</p>`}
+function toggleC(i,v){if(v&&!checked.includes(i))checked.push(i);if(!v)checked=checked.filter(x=>x!==i);persist();renderChecks()}
+function renderReport(){$("reportContent").innerHTML=`<div class="grid"><div><div class="stat">${done.length}/12</div><div class="muted small">Модули</div></div><div><div class="stat">${labsDone.length}/8</div><div class="muted small">Лаборатории</div></div><div><div class="stat">${checked.length}/10</div><div class="muted small">Шаги защиты</div></div></div><h3>Результаты лабораторий</h3>${L.map(l=>`<p>${l[2]} — <b>${scores[l[0]]?scores[l[0]][0]+"/"+scores[l[0]][1]:"не пройдена"}</b></p>`).join("")}<p class="muted small">Отчёт хранится на этом устройстве и не является сертификатом.</p>`}
+home();renderTerms();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+let termHistory=[], advancedXP=Number(localStorage.getItem("k4xp")||0), netPassed=localStorage.getItem("k4net")==="1", apiPassed=localStorage.getItem("k4api")==="1", examBest=Number(localStorage.getItem("k4exam")||0);
+function addXP(n){advancedXP+=n;localStorage.setItem("k4xp",advancedXP);renderXP()}
+function renderXP(){let r=advancedXP>=180?"Аналитик":advancedXP>=100?"Практик":advancedXP>=40?"Стажёр":"Новичок";$("xp").textContent=advancedXP+" XP";$("rank").textContent=r;$("achievements").innerHTML=[done.length>=12?"🏅 Все учебные модули":null,labsDone.length>=8?"🧪 Все базовые лаборатории":null,netPassed?"📡 Аналитик сетевых событий":null,apiPassed?"🛡️ Аудитор API":null,examBest>=8?"🎓 Экзамен сдан":null].filter(Boolean).join(" · ")||"Первые достижения ещё впереди."}
+function termHelp(){$("termout").textContent+="\nhelp — справка\npwd — текущий каталог\nls — список учебных файлов\nwhoami — текущий пользователь\ncat notes.txt — прочитать заметки\nip — условная сетевая конфигурация\nhistory — история команд\nclear — очистить экран\n";$("termcmd").focus()}
+
+let vfs={"/home/student/notes.txt":"Правило: сначала наблюдай, затем проверяй гипотезу.\nНе запускай неизвестные файлы и не публикуй секреты.","/home/student/README.lab":"Учебная файловая система. Все данные вымышлены.","/home/student/network.log":"09:15 AUTH fail source=198.51.100.77\n09:16 AUTH success source=198.51.100.77"};
+let cwd="/home/student";
+function normPath(p){let a=(p.startsWith("/")?p:cwd+"/"+p).split("/"),b=[];for(let x of a){if(!x||x===".")continue;if(x==="..")b.pop();else b.push(x)}return "/"+b.join("/")}
+function termHelp(){$("termout").textContent+="\nhelp — справка\npwd — текущий каталог\nls — список файлов\ncd <каталог> — перейти\nmkdir <имя> — создать каталог\ntouch <имя> — создать файл\necho текст > файл — записать текст\ncat <файл> — прочитать файл\ngrep слово файл — найти строку\nwhoami — пользователь\nip — учебная сеть\ntree — дерево файлов\nhistory — история\nclear — очистить";$("termcmd").focus()}
+function runTerm(){let c=$("termcmd").value.trim(),out="",m;if(!c)return;if(c==="clear"){$("termout").textContent="KiberStart Linux Lab 2.0\nstudent@lab:~$";termHistory.push(c);$("termcmd").value="";return}
+if(c==="help")out="Команды: help, pwd, ls, cd, mkdir, touch, echo, cat, grep, whoami, ip, tree, history, clear";
+else if(c==="pwd")out=cwd;
+else if(c==="ls"){let names=Object.keys(vfs).filter(p=>p.startsWith(cwd+"/")).map(p=>p.slice(cwd.length+1).split("/")[0]);out=[...new Set(names)].join("  ")||"(пусто)"}
+else if((m=c.match(/^cd\s+(.+)$/))){let p=normPath(m[1]);if(p==="/home/student"||p==="/home"||p==="/"||Object.keys(vfs).some(x=>x.startsWith(p+"/"))){cwd=p;out="Текущий каталог: "+cwd}else out="Каталог не найден."}
+else if((m=c.match(/^mkdir\s+([a-zA-Z0-9_.-]+)$/))){let p=normPath(m[1]);vfs[p+"/.keep"]="";out="Создан учебный каталог: "+p}
+else if((m=c.match(/^touch\s+([a-zA-Z0-9_.-]+)$/))){let p=normPath(m[1]);vfs[p]=vfs[p]||"";out="Создан файл: "+p}
+else if((m=c.match(/^echo\s+(.+)\s+>\s+([a-zA-Z0-9_.-]+)$/))){let p=normPath(m[2]);vfs[p]=m[1].replace(/^["']|["']$/g,"");out="Текст записан в "+p}
+else if((m=c.match(/^cat\s+(.+)$/))){let p=normPath(m[1]);out=Object.prototype.hasOwnProperty.call(vfs,p)?(vfs[p]||"(пустой файл)"):"Файл не найден."}
+else if((m=c.match(/^grep\s+([^\s]+)\s+(.+)$/))){let p=normPath(m[2]);out=Object.prototype.hasOwnProperty.call(vfs,p)?vfs[p].split("\n").filter(x=>x.includes(m[1])).join("\n")||"Совпадений нет.":"Файл не найден."}
+else if(c==="whoami")out="student (ограниченная учебная среда)";
+else if(c==="ip")out="eth0: 10.0.0.24/24\nШлюз: 10.0.0.1\nDNS: 10.0.0.53\n(вымышленная конфигурация)";
+else if(c==="tree")out="/home/student\n├── notes.txt\n├── README.lab\n├── network.log\n└── созданные тобой файлы и каталоги";
+else if(c==="history")out=termHistory.join("\n")||"История пуста";
+else out="Команда не найдена или запрещена. Реальная ОС не затрагивается.";
+termHistory.push(c);$("termout").textContent+="\nstudent@lab:~$ "+c+"\n"+out;$("termcmd").value="";$("termout").scrollTop=$("termout").scrollHeight;if(["pwd","ls","whoami","cat notes.txt","ip","tree"].includes(c))addXP(2)}
+const netAnswers=["Это серия неудачных попыток входа, затем успешный вход с того же незнакомого адреса и изменение восстановления. Аккаунт нужно считать потенциально скомпрометированным и проверить.","Это обычный DNS-запрос, опасности точно нет.","Можно уверенно утверждать, что это владелец аккаунта."];
+const apiAnswers=["Проверить авторизацию на сервере для каждого объекта, убедиться, что пользователь владеет заказом, добавить тесты на горизонтальное повышение привилегий и журналирование отказов.","Спрятать номера заказов в интерфейсе и считать проблему решённой.","Разрешить доступ всем вошедшим, если номер заказа угадан."];
+const examQs=[["Что такое авторизация?",["Проверка прав на действие","Проверка личности","Шифрование диска"],0],["Как хранить пароли в базе?",["В открытом виде","В виде стойких хешей с солью","В одном общем файле"],1],["Что делать при подозрении на захват аккаунта?",["Игнорировать","Сменить пароль с доверенного устройства, отозвать сеансы, проверить MFA и восстановление","Отправить код собеседнику"],1],["Где проверять доступ к заказу?",["Только в интерфейсе","На сервере при каждом запросе","В названии URL"],1],["Что означает HTTPS?",["Сайт гарантированно честный","Защищённое соединение с сервером","Антивирусная проверка сайта"],1],["Что такое фишинг?",["Обман для получения данных или действий","Резервное копирование","Обновление ОС"],0],["Как защититься от SQL-инъекции?",["Параметризованные запросы","Удалить кнопку поиска","Скрыть текст ошибки"],0],["Что делать с неизвестным профилем на телефоне?",["Считать, что камера взломана","Проверить происхождение и удалить, если он не нужен и не управляется организацией","Игнорировать"],1],["Что может означать серия неудачных входов?",["Возможный подбор или ошибочные попытки; нужен контекст","Доказательство взлома","Ничего никогда"],0],["Как безопасно учиться тестированию?",["На чужих сайтах без спроса","На собственном стенде или с явным разрешением","На случайных аккаунтах"],1]];
+function initAdvanced(){if(!$("netquiz").dataset.ready){$("netquiz").innerHTML=netAnswers.map((x,i)=>`<button class="answer" onclick="selectOne('netquiz',${i})">${["А","Б","В"][i]}. ${x}</button>`).join("");$("apiquiz").innerHTML=apiAnswers.map((x,i)=>`<button class="answer" onclick="selectOne('apiquiz',${i})">${["А","Б","В"][i]}. ${x}</button>`).join("");$("exam").innerHTML=examQs.map((q,i)=>`<div class="scenario"><b>${i+1}. ${q[0]}</b>${q[1].map((a,j)=>`<label class="check"><input type="radio" name="eq${i}" value="${j}"><span>${a}</span></label>`).join("")}</div>`).join("");$("netquiz").dataset.ready="1"}renderXP()}
+function selectOne(id,i){let el=$(id);el.dataset.choice=i;[...el.querySelectorAll("button")].forEach((b,j)=>{b.disabled=true;if(j===i)b.classList.add("good")})}
+function checkNet(){let n=Number($("netquiz").dataset.choice);if(!Number.isInteger(n)){$("netresult").textContent="Сначала выбери вариант.";return}let ok=n===0;$("netresult").innerHTML=`<div class="feedback">${ok?"Верно.":"Не совсем. "}${netAnswers[0]}</div>`;if(ok&&!netPassed){netPassed=true;localStorage.setItem("k4net","1");addXP(30)}renderXP()}
+function checkApi(){let n=Number($("apiquiz").dataset.choice);if(!Number.isInteger(n)){$("apiresult").textContent="Сначала выбери вариант.";return}let ok=n===0;$("apiresult").innerHTML=`<div class="feedback">${ok?"Верно.":"Неверно. "}${apiAnswers[0]}</div>`;if(ok&&!apiPassed){apiPassed=true;localStorage.setItem("k4api","1");addXP(30)}renderXP()}
+function gradeExam(){let score=0,missing=0;examQs.forEach((q,i)=>{let v=document.querySelector('input[name="eq'+i+'"]:checked');if(!v)missing++;else if(Number(v.value)===q[2])score++});if(missing){$("examresult").innerHTML=`<div class="feedback">Ответь на все вопросы. Осталось: ${missing}.</div>`;return}examBest=Math.max(examBest,score);localStorage.setItem("k4exam",examBest);if(score>=8)addXP(50);$("examresult").innerHTML=`<div class="feedback"><b>Результат: ${score}/10.</b><br>${score>=8?"Зачёт! Ты освоил базовые принципы.":"Пока не зачёт. Повтори темы и попробуй снова."} Лучший результат: ${examBest}/10.</div>`;renderXP()}
+
+
+const codingData={
+python:{guide:"Python — читаемый язык общего назначения для автоматизации, анализа данных и серверной разработки.",tasks:[
+["Выведи фразу Привет, мир!","print() выводит значение. Строки заключаются в кавычки.","print(\"Привет, мир!\")",c=>/print\s*\(\s*["']Привет,\s*мир!?["']\s*\)/i.test(c)],
+["Создай age = 20 и выведи переменную.","Переменная хранит значение; тип определяется автоматически.","age = 20\nprint(age)",c=>/age\s*=\s*20/.test(c)&&/print\s*\(\s*age\s*\)/.test(c)],
+["Если age не меньше 18, выведи Доступ разрешён.","if проверяет условие; строка заканчивается двоеточием.","age = 20\nif age >= 18:\n    print(\"Доступ разрешён\")",c=>/if\s+age\s*>=\s*18\s*:/.test(c)&&/print\s*\(\s*["']Доступ разрешён["']\s*\)/.test(c)]]},
+javascript:{guide:"JavaScript — язык интерактивных веб-страниц и серверной разработки через Node.js.",tasks:[
+["Выведи фразу Привет, мир!","console.log() выводит сообщение в консоль.","console.log(\"Привет, мир!\");",c=>/console\.log\s*\(\s*["']Привет,\s*мир!?["']\s*\)/i.test(c)],
+["Создай age со значением 20 и выведи её.","const — неизменяемая переменная, let — изменяемая.","const age = 20;\nconsole.log(age);",c=>/(const|let|var)\s+age\s*=\s*20/.test(c)&&/console\.log\s*\(\s*age\s*\)/.test(c)],
+["Если age не меньше 18, выведи Доступ разрешён.","if проверяет условие в круглых скобках.","const age = 20;\nif (age >= 18) {\n console.log(\"Доступ разрешён\");\n}",c=>/if\s*\(\s*age\s*>=\s*18\s*\)/.test(c)&&/console\.log\s*\(\s*["']Доступ разрешён["']\s*\)/.test(c)]]},
+cpp:{guide:"C++ — компилируемый язык для производительных программ, системного ПО и игровых движков.",tasks:[
+["Выведи Привет, мир!","Для вывода используй std::cout, подключи iostream и создай main.","#include <iostream>\nint main() {\n std::cout << \"Привет, мир!\";\n return 0;\n}",c=>/#include\s*<iostream>/.test(c)&&/int\s+main\s*\(/.test(c)&&/std::cout\s*<<\s*["']Привет,\s*мир!?["']/.test(c)],
+["Создай int age = 20 и выведи переменную.","int — тип целого числа.","#include <iostream>\nint main() {\n int age = 20;\n std::cout << age;\n return 0;\n}",c=>/int\s+age\s*=\s*20\s*;/.test(c)&&/std::cout\s*<<\s*age/.test(c)],
+["Если age не меньше 18, выведи Доступ разрешён.","Условие if записывается в круглых скобках.","#include <iostream>\nint main() {\n int age = 20;\n if (age >= 18) { std::cout << \"Доступ разрешён\"; }\n return 0;\n}",c=>/if\s*\(\s*age\s*>=\s*18\s*\)/.test(c)&&/std::cout\s*<<\s*["']Доступ разрешён["']/.test(c)]]},
+html:{guide:"HTML задаёт структуру страницы, CSS отвечает за оформление. Это языки разметки и стилей, а не универсальные языки программирования.",tasks:[
+["Создай заголовок h1 с текстом Привет, мир!","Используй парный тег h1.","<h1>Привет, мир!</h1>",c=>/<h1>\s*Привет,\s*мир!?\s*<\/h1>/i.test(c)],
+["Создай абзац Учусь программировать.","Тег p используется для абзаца.","<p>Учусь программировать.</p>",c=>/<p>\s*Учусь программировать\.?\s*<\/p>/i.test(c)],
+["Создай синий заголовок h1.","CSS-свойство color задаёт цвет текста.","<h1 style=\"color: blue;\">Мой сайт</h1>",c=>/<h1[^>]*style\s*=\s*["'][^"']*color\s*:\s*blue/i.test(c)]]},
+sql:{guide:"SQL — декларативный язык запросов к реляционным базам данных. Практика использует только учебные примеры.",tasks:[
+["Выбери все столбцы из таблицы users.","SELECT задаёт столбцы, FROM — таблицу.","SELECT * FROM users;",c=>/select\s+\*\s+from\s+users\s*;?/i.test(c)],
+["Выбери столбец name из users.","Вместо * можно указать имя столбца.","SELECT name FROM users;",c=>/select\s+name\s+from\s+users\s*;?/i.test(c)],
+["Выбери пользователей, у которых age больше 18.","WHERE фильтрует строки по условию.","SELECT * FROM users WHERE age > 18;",c=>/select\s+\*\s+from\s+users\s+where\s+age\s*>\s*18\s*;?/i.test(c)]]}
+};
+let codingSolved=JSON.parse(localStorage.getItem("k5solved")||"{}");
+function loadCodingTask(){let l=$("codeLang").value,i=Number($("codeTask").value),t=codingData[l].tasks[i];$("codeTheory").innerHTML="<b>Задача:</b> "+t[0]+"<br><br>"+t[1];$("languageGuide").textContent=codingData[l].guide;$("codeEditor").value=t[2];$("codeResult").textContent="Напиши решение и нажми «Проверить решение»."}
+function resetCode(){loadCodingTask()}
+function checkCode(){let l=$("codeLang").value,i=Number($("codeTask").value),c=$("codeEditor").value,t=codingData[l].tasks[i];if(!c.trim()){$("codeResult").textContent="Редактор пуст. Напиши решение.";return}let ok=t[3](c),key=l+"-"+i;if(ok){$("codeResult").innerHTML="<b>Отлично, задача решена!</b><br>Найдены необходимые конструкции. Это базовая статическая проверка, а не запуск программы.";if(!codingSolved[key]){codingSolved[key]=true;localStorage.setItem("k5solved",JSON.stringify(codingSolved));addXP(15)}}else{$("codeResult").innerHTML="<b>Пока не засчитано.</b><br>Сверь решение с условием. Подсказка: "+t[1]}}
+
+
+function copyLinux(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>alert("Команды скопированы. Переключись в iSH и вставь их.")).catch(()=>alert("Не удалось скопировать. Выдели команды вручную."));
+  } else { alert("Буфер обмена недоступен. Выдели команды вручную."); }
+}
+function linuxAnswer(n){
+  const buttons=[...document.querySelectorAll("#linuxQuiz button")];
+  buttons.forEach((b,i)=>{b.disabled=true;if(i===n)b.classList.add(n===1?"good":"bad")});
+  $("linuxFeedback").textContent=n===1
+    ?"Верно. chmod 600 ограничивает чтение и запись владельцем файла. Это управление правами, а не шифрование."
+    :"Неверно. Правильный ответ — Б: доступ ограничен владельцем. Права доступа не шифруют содержимое.";
+  if(n===1 && !localStorage.getItem("k6linuxquiz")){localStorage.setItem("k6linuxquiz","1");addXP(20)}
+}
+
+
+// Локальная модель CyberRange: команды не обращаются к ОС или сети.
+let atk={mapped:false,scanned:false,inspected:false,foothold:false,root:false,flag:false,history:[]};
+function atkOut(s){let el=$("attackout");el.textContent+="\n"+s;el.scrollTop=el.scrollHeight}
+function attackHelp(){atkOut("Команды CyberRange:\nhelp — справка\nmap — обзор учебного сегмента\nscan 10.10.10.20 — изучить учебные сервисы\ninspect — карточка веб-приложения\nexploit demo-cms — учебный сценарий получения доступа\nwhoami — виртуальный пользователь\nsudo -l — учебные права\nescalate config — модель повышения привилегий\nls — виртуальные файлы\ncat /root/flag.txt — прочитать флаг после получения root\nhistory — история\nreset — сброс миссии");}
+function attackReset(){atk={mapped:false,scanned:false,inspected:false,foothold:false,root:false,flag:false,history:[]};$("attackout").textContent="CyberRange OS 9.0\nСостояние миссии сброшено.\noperator@range:~$";$("attackflag").style.display="none";attackStatus();}
+function attackStatus(){let a=[atk.mapped?"✓ Сегмент обнаружен":"○ Разведка не завершена",atk.scanned?"✓ Сервисы исследованы":"○ Сервисы не исследованы",atk.foothold?"✓ Получен ограниченный доступ":"○ Первичный доступ отсутствует",atk.root?"✓ Повышенные привилегии в симуляции":"○ Привилегии не повышены",atk.flag?"✓ Учебный флаг найден":"○ Флаг не найден"];$("attackstatus").innerHTML=a.join("<br>");["ph0","ph1","ph2","ph3"].forEach((x,i)=>$(x).classList.toggle("on",[!atk.mapped,atk.mapped&&!atk.foothold,atk.foothold&&!atk.root,atk.root][i]));}
+function attackRun(){let raw=$("attackcmd").value.trim(),c=raw.toLowerCase();if(!c)return;$("attackcmd").value="";atk.history.push(raw);atkOut("operator@range:~$ "+raw);let o="";
+if(c==="help")attackHelp();
+else if(c==="map"){atk.mapped=true;o="TRAINING-NET (изолированная модель)\n10.10.10.1   gateway\n10.10.10.20  acme-portal.lab   reachable\n10.10.10.30  docs.lab          reachable\nЦель миссии: 10.10.10.20.";}
+else if(c==="scan 10.10.10.20"||c==="scan acme-portal.lab"){if(!atk.mapped)o="Сначала выполни map.";else{atk.scanned=true;o="Синтетический отчёт по 10.10.10.20:\n22/tcp open ssh OpenSSH (учебный баннер)\n80/tcp open http Acme Portal\n443/tcp open https Acme Portal TLS\nРеального сканирования нет.";}}
+else if(c==="inspect"){if(!atk.scanned)o="Сначала изучи сервисы: scan 10.10.10.20";else{atk.inspected=true;o="Карточка приложения:\nAcme Portal · DemoCMS 2.4 (учебная сборка)\nФункция: /status\nЗаметка администратора: модуль резервного копирования оставлен с небезопасной настройкой.\nСледующий шаг: exploit demo-cms (только симуляция).";}}
+else if(c==="exploit demo-cms"){if(!atk.inspected)o="Недостаточно контекста. Выполни map, scan 10.10.10.20 и inspect.";else{atk.foothold=true;o="[SIMULATION] Условие учебной уязвимости подтверждено. Создана виртуальная сессия websvc. Это не реальный эксплойт и не сетевое подключение. Попробуй whoami и sudo -l.";}}
+else if(c==="whoami")o=atk.root?"root (виртуальный администратор)":atk.foothold?"websvc (ограниченная виртуальная учётная запись)":"operator (локальная машина оператора)";
+else if(c==="sudo -l")o=atk.foothold?"Виртуальные права websvc:\n(root) NOPASSWD: /opt/lab/backup-check\nУчебная ошибка конфигурации helper. Команда escalate config моделирует риск без реальной эксплуатации.":"Нет удалённой сессии. Сначала получи foothold.";
+else if(c==="escalate config"){if(!atk.foothold)o="Сначала получи ограниченную сессию.";else{atk.root=true;o="[SIMULATION] Небезопасная конфигурация учебного helper подтверждена. Симулятор выдал виртуальные права администратора. Реальные системные привилегии не менялись. Теперь выполни ls и cat /root/flag.txt.";}}
+else if(c==="ls")o=atk.root?"/home/websvc/\n/root/flag.txt\n/var/log/portal.log":atk.foothold?"/home/websvc/\n/var/log/portal.log":"/home/operator/\nnotes.txt";
+else if(c==="cat /root/flag.txt"){if(!atk.root)o="Доступ запрещён: нужны виртуальные права root.";else{atk.flag=true;o="FLAG{LAB_ONLY_2026}\nМиссия завершена. Это вымышленный флаг.";$("attackflag").style.display="block";}}
+else if(c==="cat /var/log/portal.log")o=atk.foothold?"2026-12-30 INFO portal started\n2026-12-30 WARN backup-helper permission review required":"Доступ к удалённому журналу отсутствует.";
+else if(c==="history")o=atk.history.join("\n");
+else if(c==="reset"){attackReset();return;}
+else o="Неизвестная команда. Набери help. Реальные команды ОС не поддерживаются.";
+if(o)atkOut(o);attackStatus();}
+function askMentor(){let q=$("mentorq").value.trim();if(!q){$("mentorresult").textContent="Сначала напиши вопрос.";return;}let state=`Состояние CyberRange: map=${atk.mapped}, scan=${atk.scanned}, inspect=${atk.inspected}, foothold=${atk.foothold}, root=${atk.root}, flag=${atk.flag}. Последние команды: ${atk.history.slice(-8).join(" | ")||"нет"}.`;let p=`Я прохожу изолированную учебную киберлабораторию CyberRange. Все цели вымышлены, действия только внутри симулятора приложения. ${state}\nМой вопрос: ${q}\nОбъясни следующий безопасный учебный манёвр пошагово, его смысл и ожидаемый результат. Не предлагай действий против реальных систем.`;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p).then(()=>$("mentorresult").textContent="Контекст и вопрос скопированы. Вставь их в чат ChatGPT.").catch(()=>$("mentorresult").textContent=p);else $("mentorresult").textContent=p;}
+$("attackcmd")?.addEventListener("keydown",e=>{if(e.key==="Enter")attackRun()});attackStatus();
+</script>
+<script>
+/* CyberRange 9.0: deterministic, offline-only virtual host model. */
+(function(){
+ const $=id=>document.getElementById(id);
+ const fs={
+  "/home/operator/notes.txt":"Scope: TRAINING-NET only\nTarget: acme-portal.lab\nObjective: document the misconfiguration and retrieve the lab flag.",
+  "/etc/hosts":"127.0.0.1 localhost\n10.10.10.20 acme-portal.lab\n10.10.10.30 docs.lab",
+  "/etc/os-release":"NAME=\"CyberRange Linux\"\nVERSION=\"8.0 (Training)\"\nID=cyberrange",
+  "/var/log/portal.log":"2026-12-30 INFO portal started\n2026-12-30 WARN backup-helper permission review required\n2026-12-30 INFO health check passed",
+  "/opt/lab/README.txt":"DemoCMS 2.4 training build. Backup helper has an intentionally unsafe permission model.",
+  "/home/websvc/readme.txt":"Restricted service account. Review /var/log/portal.log."
+ };
+ let cwd="/home/operator", user="operator";
+ const intro="CyberRange OS 2.0 · Offline training shell\nAll hosts and results are synthetic. Type help.";
+ function line(t){let el=$("attackout"); if(!el)return; el.textContent += "\n"+t; el.scrollTop=el.scrollHeight;}
+ function norm(p){if(!p)return cwd; if(p[0]!=="/")p=cwd+"/"+p; let a=[];p.split("/").forEach(x=>{if(!x||x===".")return;if(x==="..")a.pop();else a.push(x)});return "/"+a.join("/");}
+ function hasAccess(p){return !p.startsWith("/root/")||atk.root;}
+ function renderStatus(){attackStatus(); const el=$("attackstatus"); if(el)el.innerHTML += "<br>Команд выполнено: "+atk.history.length+" · пользователь: "+(atk.root?"root":atk.foothold?"websvc":"operator");}
+ function cmdHelp(){line("Базовая ОС: help, clear, pwd, whoami, id, hostname, uname -a, date, history");line("Файлы: ls [-la] [путь], cd [путь], cat [файл], find / -name имя, grep слово файл");line("Сеть (только синтетические данные): ip a, ip route, arp -a, nmap -sV 10.10.10.0/24, curl http://acme-portal.lab/status");line("Анализ: ps, env, sudo -l, inspect, map, scan 10.10.10.20");line("Сценарий: exploit demo-cms, escalate config, cat /root/flag.txt");line("Состояние: snapshot save, snapshot load, report, reset");}
+ function run(raw){
+  raw=(raw||"").trim(); if(!raw)return;
+  const c=raw.toLowerCase(); atk.history.push(raw); line((atk.root?"root":atk.foothold?"websvc":"operator")+"@range:"+cwd+"$ "+raw);
+  let o="";
+  if(c==="help"||c==="man")cmdHelp();
+  else if(c==="clear")$("attackout").textContent=intro;
+  else if(c==="pwd")o=cwd;
+  else if(c==="whoami")o=atk.root?"root":atk.foothold?"websvc":"operator";
+  else if(c==="id")o=atk.root?"uid=0(root) gid=0(root) groups=0(root) [SIMULATED]":atk.foothold?"uid=1001(websvc) gid=1001(websvc) groups=1001(websvc) [SIMULATED]":"uid=1000(operator) gid=1000(operator) groups=1000(operator) [SIMULATED]";
+  else if(c==="hostname")o=atk.foothold?"acme-portal":"kali-student";
+  else if(c==="uname -a")o="CyberRange Linux 9.0 x86_64 GNU/Linux (synthetic kernel profile)";
+  else if(c==="date")o="Tue Dec 30 2026 00:00:00 UTC (fixed lab clock)";
+  else if(c==="map"){atk.mapped=true;o="TRAINING-NET (виртуальная сеть)\n10.10.10.1 gateway\n10.10.10.5 kali-student (ты)\n10.10.10.20 acme-portal.lab\n10.10.10.30 docs.lab";}
+  else if(c==="ip a"||c==="ip addr")o="lo: 127.0.0.1/8\neth0: 10.10.10.5/24 · UP · TRAINING-NET\n(виртуальные интерфейсы; реальная сеть не затрагивается)";
+  else if(c==="ip route")o="default via 10.10.10.1 dev eth0\n10.10.10.0/24 dev eth0 proto kernel";
+  else if(c==="arp -a")o="? (10.10.10.1) at 02:00:00:00:00:01 [ether]\n? (10.10.10.20) at 02:00:00:00:00:20 [ether]\n? (10.10.10.30) at 02:00:00:00:00:30 [ether]";
+  else if(c.startsWith("nmap")){if(!atk.mapped)o="Сначала map. Это синтетический отчёт, реальный сетевой пакет не отправляется.";else if(c.includes("10.10.10.0/24")){atk.scanned=true;o="Nmap 7.94 (SIMULATED)\nNmap scan report for acme-portal.lab (10.10.10.20)\n22/tcp open ssh OpenSSH (training banner)\n80/tcp open http Acme Portal\n443/tcp open https Acme Portal TLS\nNmap scan report for docs.lab (10.10.10.30)\n80/tcp open http Documentation\n2 hosts up · 0 packets sent";}else o="Поддерживается только учебный диапазон 10.10.10.0/24 после map.";}
+  else if(c==="scan 10.10.10.20"||c==="scan acme-portal.lab"){if(!atk.mapped)o="Сначала map.";else{atk.scanned=true;o="10.10.10.20 · синтетические сервисы\n22/tcp ssh · 80/tcp http · 443/tcp https";}}
+  else if(c==="inspect"){if(!atk.scanned)o="Сначала исследуй сервисы: nmap -sV 10.10.10.0/24";else{atk.inspected=true;o="Acme Portal · DemoCMS 2.4 (учебная сборка)\n/status: health endpoint\n/backup: module note\nAdmin note: backup helper has unsafe permissions.";}}
+  else if(c==="curl http://acme-portal.lab/status"||c==="curl -i http://acme-portal.lab/status"){if(!atk.mapped)o="Имя хоста неизвестно. Выполни map.";else o="HTTP/1.1 200 OK\nContent-Type: application/json\n{\"service\":\"acme-portal\",\"status\":\"ok\",\"version\":\"DemoCMS 2.4\"}";}
+  else if(c==="ps"||c==="ps aux")o="PID USER COMMAND\n1 root init [simulated]\n42 root portal-server\n81 websvc backup-helper (training)";
+  else if(c==="env")o="HOME="+(atk.foothold?"/home/websvc":"/home/operator")+"\nUSER="+(atk.root?"root":atk.foothold?"websvc":"operator")+"\nLAB=TRAINING-NET\nNETWORK_MODE=SIMULATED";
+  else if(c==="sudo -l")o=atk.foothold?"User websvc may run: (root) NOPASSWD: /opt/lab/backup-check [SIMULATED POLICY]":"Нет удалённой сессии. Сначала исследуй цель и получи foothold.";
+  else if(c==="exploit demo-cms"){if(!atk.inspected)o="Недостаточно контекста: map → nmap -sV 10.10.10.0/24 → inspect.";else{atk.foothold=true;user="websvc";cwd="/home/websvc";o="[SIMULATION] Условие учебной ошибки подтверждено. Создана виртуальная сессия websvc. Реального эксплойта не выполнялось.";}}
+  else if(c==="escalate config"){if(!atk.foothold)o="Сначала получи учебную сессию websvc.";else{atk.root=true;user="root";cwd="/root";o="[SIMULATION] Ошибка конфигурации helper подтверждена. В симуляторе выданы права root. Реальные привилегии не менялись.";}}
+  else if(c.startsWith("ls")){let p=norm(raw.split(/\s+/).slice(1).join(" ")||cwd); if(!hasAccess(p))o="Permission denied: "+p;else{let entries=Object.keys(fs).filter(k=>k.startsWith(p.replace(/\/$/,"")+"/")&&k.slice(p.replace(/\/$/,"").length+1).indexOf("/")<0).map(k=>k.split("/").pop());if(p==="/root"&&atk.root)entries.push("flag.txt");if(p==="/home")entries.push("operator/","websvc/");o=entries.length?entries.join("  "):"пусто или каталог отсутствует";}}
+  else if(c.startsWith("cd")){let p=norm(raw.split(/\s+/)[1]||"/home/operator");if(!hasAccess(p))o="Permission denied";else if(p==="/"||p==="/home"||p==="/root"||p==="/home/operator"||p==="/home/websvc"||p==="/var"||p==="/var/log"||p==="/opt"||p==="/opt/lab"||p==="/etc") {cwd=p;o="";}else o="Каталог не найден (виртуальная файловая система).";}
+  else if(c.startsWith("cat ")){let p=norm(raw.slice(4).trim());if(!hasAccess(p))o="Permission denied: "+p;else if(p==="/root/flag.txt"){if(!atk.root)o="Permission denied";else{atk.flag=true;o="FLAG{CYBERRANGE_9_IOS_OFFLINE_ONLY}\nMission complete.";$("attackflag").style.display="block";}}else o=fs[p]||"cat: файл не найден: "+p;}
+  else if(c.startsWith("grep ")){let m=raw.match(/^grep\s+(.+?)\s+(.+)$/i);if(!m)o="Формат: grep слово /путь/к/файлу";else{let p=norm(m[2]),v=fs[p]||"";o=v.split("\n").filter(x=>x.toLowerCase().includes(m[1].replace(/['"]/g,"").toLowerCase())).join("\n")||"Совпадений нет.";}}
+  else if(c.startsWith("find ")){let m=raw.match(/-name\s+["']?([^"']+)["']?/i);o=m?Object.keys(fs).filter(k=>k.endsWith(m[1])).join("\n")||"Совпадений нет.":"Формат: find / -name readme.txt";}
+  else if(c==="history")o=atk.history.map((x,i)=>(i+1)+"  "+x).join("\n");
+  else if(c==="snapshot save"){localStorage.setItem("cyberrange8",JSON.stringify({atk,cwd,user}));o="Снимок миссии сохранён локально в браузере.";}
+  else if(c==="snapshot load"){try{let x=JSON.parse(localStorage.getItem("cyberrange8"));if(!x)throw 0;atk=x.atk;cwd=x.cwd;user=x.user;o="Снимок восстановлен.";}catch(e){o="Сохранённый снимок не найден."}}
+  else if(c==="report"){o="CYBERRANGE REPORT\nMission: Acme Portal\nMapped: "+atk.mapped+"\nServices reviewed: "+atk.scanned+"\nApp inspected: "+atk.inspected+"\nFoothold: "+atk.foothold+"\nElevated (simulated): "+atk.root+"\nFlag: "+atk.flag+"\nCommands: "+atk.history.length+"\nScope: offline synthetic lab only.";}
+  else if(c==="reset"){attackReset();return;}
+  else o="Команда не поддерживается учебной ОС. Набери help. Реальные команды ОС не выполняются.";
+  if(o)line(o);renderStatus();
+ }
+ window.attackRun=function(){let v=$("attackcmd").value;$("attackcmd").value="";run(v)};
+ window.attackHelp=cmdHelp;
+ window.attackReset=function(){atk={mapped:false,scanned:false,inspected:false,foothold:false,root:false,flag:false,history:[]};cwd="/home/operator";user="operator";$("attackout").textContent=intro+"\noperator@range:~$";$("attackflag").style.display="none";renderStatus();};
+ const init=()=>{let card=document.querySelector("#attackout");if(card&&!$("rangeExtras")){let d=document.createElement("div");d.id="rangeExtras";d.className="card";d.innerHTML='<span class="tag">Инструменты лаборатории</span><p class="small muted">Снимки сохраняются только в этом браузере. Отчёт можно скопировать в вопрос наставнику.</p><div class="row"><button class="secondary" id="saveSnap">Сохранить снимок</button><button class="secondary" id="loadSnap">Восстановить</button><button class="secondary" id="copyReport">Копировать отчёт</button></div><p class="mini" id="snapMsg"></p>';card.parentNode.appendChild(d);$("saveSnap").onclick=()=>{run("snapshot save");$("snapMsg").textContent="Снимок сохранён."};$("loadSnap").onclick=()=>{run("snapshot load");$("snapMsg").textContent="Проверка завершена."};$("copyReport").onclick=()=>{run("report");let t=$("attackout").textContent.slice(-1200);navigator.clipboard?.writeText(t).then(()=>$("snapMsg").textContent="Отчёт скопирован.").catch(()=>$("snapMsg").textContent="Выдели отчёт в терминале вручную.");};}};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
+
+<script>
+// КиберСтарт 9.0 · iOS/PWA utilities. No native OS access and no network scanning.
+(function(){
+ const BACKUP_PREFIXES=['k3','k4','k5','k6','cyberrange'];
+ const isAppKey=k=>BACKUP_PREFIXES.some(p=>k.startsWith(p));
+ window.checkIOSStatus=function(){
+  const el=document.getElementById('iosStatus'); if(!el)return;
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const rows=[['Режим запуска',standalone?'Установленное веб-приложение':'Вкладка браузера'],['Сеть',navigator.onLine?'Подключение есть':'Офлайн'],['Service Worker','serviceWorker' in navigator?'Поддерживается':'Недоступен'],['IndexedDB','indexedDB' in window?'Поддерживается':'Недоступен'],['Экран',`${screen.width} × ${screen.height} · DPR ${devicePixelRatio||1}`]];
+  el.innerHTML=rows.map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #2b405b"><b>${k}</b><span>${v}</span></div>`).join('');
+  if(navigator.storage?.estimate)navigator.storage.estimate().then(x=>{const mb=x.quota?Math.round(x.usage/1048576)+' / '+Math.round(x.quota/1048576)+' МБ':'нет данных';el.insertAdjacentHTML('beforeend',`<div style="padding:7px 0"><b>Хранилище</b><span style="float:right">${mb}</span></div>`)}).catch(()=>{});
+  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+ };
+ window.exportKiberBackup=function(){
+  const data={app:'КиберСтарт',version:'9.0',createdAt:new Date().toISOString(),items:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&isAppKey(k))data.items[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='kiberstart-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  const m=document.getElementById('backupMsg');if(m)m.textContent='Резервная копия подготовлена. Сохрани файл в «Файлы» или iCloud Drive.';
+ };
+ window.importKiberBackup=function(ev){
+  const file=ev.target.files&&ev.target.files[0],m=document.getElementById('backupMsg');if(!file)return;
+  const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||d.app!=='КиберСтарт'||!d.items||typeof d.items!=='object')throw Error('Неверный формат резервной копии');
+   const entries=Object.entries(d.items);if(entries.length>500||entries.some(([k,v])=>!isAppKey(k)||typeof v!=='string'||v.length>2000000))throw Error('Файл содержит неподдерживаемые данные');
+   if(!confirm('Импортировать '+entries.length+' записей? Совпадающие ключи прогресса будут заменены.'))return;
+   entries.forEach(([k,v])=>localStorage.setItem(k,v));if(m)m.textContent='Импорт завершён. Перезагрузи страницу, чтобы обновить все разделы.';
+  }catch(e){if(m)m.textContent='Не удалось импортировать: '+e.message;}finally{ev.target.value='';}};reader.readAsText(file);
+ };
+ window.addEventListener('online',checkIOSStatus);window.addEventListener('offline',checkIOSStatus);
+ document.addEventListener('DOMContentLoaded',checkIOSStatus);
+})();
+</script>
+
+</body></html>
